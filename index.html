@@ -712,6 +712,12 @@ var MEMORIAL = {
 
   /* ---------- service worker ---------- */
   if ("serviceWorker" in navigator && location.protocol === "https:"){
+    var refreshed = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function(){
+      if (refreshed) return;
+      refreshed = true;
+      location.reload();
+    });
     window.addEventListener("load", function(){
       navigator.serviceWorker.register("sw.js").catch(function(){});
     });
