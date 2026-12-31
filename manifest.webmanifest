@@ -1,0 +1,16 @@
+{
+  "name": "صدقة جارية",
+  "short_name": "صدقة جارية",
+  "description": "قراءة القرآن والأدعية والأذكار وإهداء ثوابها إلى روح المرحوم.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f2e8",
+  "theme_color": "#0f3b34",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
