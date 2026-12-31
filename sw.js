@@ -1,6 +1,6 @@
 /* خدمة العمل دون اتصال: تُحفظ الصفحة وقائمة السور والأدعية،
    وكل سورة تُفتح تُحفظ لقراءتها لاحقاً بلا إنترنت. */
-const CACHE = 'sadaqah-v1';
+const CACHE = 'sadaqah-v2';
 const SHELL = [
   './',
   './index.html',
@@ -32,7 +32,7 @@ self.addEventListener('fetch', (event) => {
   // صفحات التنقل: الشبكة أولاً ثم النسخة المحفوظة
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req).then((res) => {
+      fetch(req, { cache: 'reload' }).then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
         return res;
