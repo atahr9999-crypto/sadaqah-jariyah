@@ -38,7 +38,7 @@ button{font-family:inherit;font-size:1rem;color:inherit;background:none;border:0
   color:#f4efe2; text-align:center; padding:26px 16px 22px;
   border-bottom:3px solid var(--gold);
 }
-.site-head .orn{font-family:var(--quran);font-size:1.6rem;color:var(--gold);opacity:.9;line-height:1}
+.site-head .orn{display:block;width:132px;height:22px;margin:0 auto 4px;color:var(--gold);opacity:.9}
 .site-head h1{
   font-family:var(--quran); font-size:2.1rem; font-weight:400;
   margin:6px 0 4px; letter-spacing:.5px; line-height:1.35;
@@ -91,7 +91,7 @@ p{margin:0 0 10px}
 }
 .ayah{
   font-family:var(--quran); font-size:var(--fs); line-height:2.35; margin:0 0 18px;
-  text-align:justify; text-align-last:center; word-spacing:.06em;
+  text-align:right; word-spacing:.06em;
 }
 .ayah .num{
   display:inline-flex;align-items:center;justify-content:center;
@@ -128,7 +128,8 @@ p{margin:0 0 10px}
   transition:transform .06s ease;
 }
 .tap:active{transform:scale(.985)}
-.tap .cnt{display:block;font-size:2.6rem;font-family:var(--quran);line-height:1.2;padding-top:26px}
+.tap .cnt{display:block;font-size:2.8rem;font-family:var(--quran);line-height:1.2;padding-top:22px}
+.tap .tap-lbl{display:block;font-size:.8rem;color:#c9d6cd;margin-top:-2px}
 .tap .tap-hint{display:block;font-size:.8rem;color:#c9d6cd;margin-top:6px}
 .target-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:14px}
 .progress{height:6px;background:#ece5d5;border-radius:99px;overflow:hidden;margin-top:12px}
@@ -206,7 +207,7 @@ footer a{color:var(--green-2)}
 <div id="offlineBanner" hidden>لا يوجد اتصال بالإنترنت — يمكنك قراءة السور التي فتحتها سابقاً.</div>
 
 <header class="site-head">
-  <div class="orn" aria-hidden="true">۞</div>
+  <svg class="orn" viewBox="0 0 132 22" aria-hidden="true"><path d="M2 11h44M86 11h44" stroke="currentColor" stroke-width="1"/><path d="M66 3l6 8-6 8-6-8z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
   <h1>صدقة جارية</h1>
   <p class="dedication" id="dedication"></p>
   <p class="ded-sub">نسأل الله أن يتقبّله ويرحمه ويغفر له ويسكنه فسيح جناته</p>
@@ -265,6 +266,7 @@ footer a{color:var(--green-2)}
       <p class="dhikr-src" id="dhikrSrc"></p>
       <button class="tap" id="tapBtn" aria-label="اضغط للتسبيح">
         <span class="cnt" id="countDisp">٠</span>
+        <span class="tap-lbl">مرة</span>
         <span class="tap-hint">اضغط للتسبيح</span>
       </button>
       <div class="progress" aria-hidden="true"><i id="tapBar"></i></div>
@@ -282,7 +284,7 @@ footer a{color:var(--green-2)}
       <h2>ختمة على روحه</h2>
       <p class="hint">علّم على كل جزء تقرأه، ويُحفظ تقدّمك على جهازك وحده. عند إتمام الثلاثين جزءاً تكون قد أتممت ختمة كاملة، فادعُ له عند ختامها.</p>
       <div class="khatma-top">
-        <span class="n" id="juzCount">٠ / ٣٠</span>
+        <span class="n" id="juzCount">٠ من ٣٠</span>
         <span class="hint" id="khatmaCount"></span>
       </div>
       <div class="progress" aria-hidden="true"><i id="juzBar"></i></div>
@@ -404,7 +406,7 @@ var MEMORIAL = {
   function setHeader(meta){
     if (!meta) return;
     curName.textContent = "سورة " + meta.name;
-    curMeta.textContent = meta.type + " · " + arNum(meta.ayahs) + " آية";
+    curMeta.textContent = "اضغط لتغيير السورة";
     document.querySelectorAll(".surah-item").forEach(function(b){
       b.setAttribute("aria-current", String(+b.dataset.n === meta.n));
     });
@@ -460,14 +462,6 @@ var MEMORIAL = {
 
   function renderSurah(meta, ayahs){
     reader.innerHTML = "";
-    var head = document.createElement("div");
-    head.className = "surah-title";
-    var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = "سورة " + meta.name;
-    var mt = document.createElement("span"); mt.className = "mt";
-    mt.textContent = meta.type + " · " + arNum(ayahs.length) + " آية";
-    head.appendChild(nm); head.appendChild(mt);
-    reader.appendChild(head);
-
     if (meta.n !== 1 && meta.n !== 9){
       var b = document.createElement("p");
       b.className = "bismillah";
@@ -684,7 +678,7 @@ var MEMORIAL = {
     Array.prototype.forEach.call(grid.children, function(b){
       b.setAttribute("aria-pressed", String(juz.indexOf(+b.dataset.j) !== -1));
     });
-    $("juzCount").textContent = arNum(juz.length) + " / ٣٠";
+    $("juzCount").textContent = arNum(juz.length) + " من ٣٠";
     $("juzBar").style.width = (juz.length / 30 * 100) + "%";
     $("khatmaCount").textContent = khatmas ? "ختمات أتممتها: " + arNum(khatmas) : "";
     var done = $("khatmaDone");
